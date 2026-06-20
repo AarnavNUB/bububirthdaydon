@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Book of Bubu 📖✨</title>
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Premium Fonts & Canvas Confetti -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #faf8f5; overflow-x: hidden; }
+        .serif-title { font-family: 'Playfair Display', serif; }
+        .page-node { display: none; }
+        .page-node.active { display: flex; animation: pageTurn 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+        @keyframes pageTurn {
+            0% { opacity: 0; transform: translateX(20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        .balloon { animation: floatUp 8s ease-in-out infinite both; }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="text-stone-800 antialiased min-h-screen flex flex-col justify-between p-4 md:p-8 relative">
+
+    <!-- Floating Birthday Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden select-none z-0 opacity-40">
+        <div class="balloon absolute text-4xl" style="left: 10%; animation-delay: 0s;">🎈</div>
+        <div class="balloon absolute text-3xl" style="left: 30%; animation-delay: 3s;">✨</div>
+        <div class="balloon absolute text-5xl" style="left: 55%; animation-delay: 1.5s;">🎈</div>
+        <div class="balloon absolute text-4xl" style="left: 80%; animation-delay: 4.5s;">🎂</div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="w-full max-w-4xl mx-auto flex justify-between items-center border-b border-stone-200 pb-4 mb-4 z-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-stone-400">Priyanshi's Birthday Special</span>
+        <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-3 py-1 rounded-full" id="page-indicator">Page 1 of 4</span>
+    </header>
+
+    <!-- MAIN INTERACTIVE BOOK WINDOW -->
+    <main class="w-full max-w-4xl mx-auto flex-1 flex items-center justify-center py-4 z-10">
+
+        <!-- PAGE 1: WISHES -->
+        <section id="page-1" class="page-node active flex-col items-center text-center max-w-2xl">
+            <button onclick="triggerConfettiBurst()" class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center text-3xl mb-6 shadow-md hover:scale-110 transition cursor-pointer active:scale-95 animate-bounce">🎂</button>
+            <h1 class="text-4xl md:text-6xl font-semibold text-stone-900 serif-title tracking-tight">
+                Happy Birthday, <br><span class="italic text-amber-800">Priyanshi Baghel</span>
+            </h1>
+            <div class="h-px w-20 bg-stone-300 my-6"></div>
+            <p class="text-base md:text-lg text-stone-600 leading-relaxed font-light">
+                To a wonderful person who brings clarity, strength, and grace wherever she goes. May this year ahead treat you with the absolute peace, endless happiness, and major growth that you truly deserve. Keep shining bright.
+            </p>
+            <p class="text-xs text-stone-400 mt-4 italic">— Best wishes always, Dubu</p>
+        </section>
+
+        <!-- PAGE 2: EVOLUTION -->
+        <section id="page-2" class="page-node flex-col items-center max-w-3xl w-full">
+            <h2 class="text-3xl md:text-5xl font-semibold text-center text-stone-900 serif-title mb-10">Chapter II: The Evolution</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div><span class="text-xl">👧🏻</span><h3 class="font-bold text-stone-900 mt-3 text-xs uppercase tracking-wide">The Early Days</h3></div>
+                    <p class="text-xs text-stone-600 leading-relaxed mt-4">Once a cute little kiddo navigating life with wide eyes, infinite curiosity, and sweet innocence.</p>
+                </div>
+                <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div><span class="text-xl">💼</span><h3 class="font-bold text-stone-900 mt-3 text-xs uppercase tracking-wide">The Transition</h3></div>
+                    <p class="text-xs text-stone-600 leading-relaxed mt-4">Grew up, met responsibilities head-on, handled immense family situations like a complete champion, and transformed into a fierce, independent woman.</p>
+                </div>
+                <div class="bg-amber-900 text-stone-100 p-6 rounded-2xl border border-amber-950 shadow-md flex flex-col justify-between">
+                    <div><span class="text-xl">👑</span><h3 class="font-bold text-amber-300 mt-3 text-xs uppercase tracking-wide">The Lady Boss Status</h3></div>
+                    <p class="text-xs text-stone-200 leading-relaxed mt-4">An absolute queen running her world perfectly... who also managed to score the ultimate prize: the absolute best guy out there (that's me, Dubu!). 😉</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: MOOD HUB -->
+        <section id="page-3" class="page-node flex-col items-center w-full">
+            <h2 class="text-3xl font-semibold text-stone-900 serif-title mb-2 text-center">Chapter III: What's Your Mood?</h2>
+            <p class="text-stone-500 text-xs tracking-wide uppercase mb-10 text-center">Select a state of mind to customize the chapter contents</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-3xl">
+                <button onclick="openMood('sleepy')" class="bg-white/90 backdrop-blur-md hover:bg-stone-50 border border-stone-200 p-8 rounded-3xl text-center transition shadow-sm cursor-pointer group">
+                    <div class="text-4xl group-hover:scale-110 transition-transform">🥱</div>
+                    <h3 class="font-bold text-lg text-stone-800 mt-4">Sleepy</h3>
+                    <p class="text-xs text-stone-500 mt-2">Let's wake up your brain with progressive 50 Ultimate Levels of riddles.</p>
+                </button>
+                <button onclick="openMood('excited')" class="bg-white/90 backdrop-blur-md hover:bg-stone-50 border border-stone-200 p-8 rounded-3xl text-center transition shadow-sm cursor-pointer group">
+                    <div class="text-4xl group-hover:scale-110 transition-transform">🥳</div>
+                    <h3 class="font-bold text-lg text-stone-800 mt-4">Excited</h3>
+                    <p class="text-xs text-stone-500 mt-2">Time for birthday anthems and beats. Click to play instantly on YouTube!</p>
+                </button>
+                <button onclick="openMood('support')" class="bg-white/90 backdrop-blur-md hover:bg-stone-50 border border-stone-200 p-8 rounded-3xl text-center transition shadow-sm cursor-pointer group">
+                    <div class="text-4xl group-hover:scale-110 transition-transform">🫂</div>
+                    <h3 class="font-bold text-lg text-stone-800 mt-4">Need Support</h3>
+                    <p class="text-xs text-stone-500 mt-2">Direct hotline connection for immediate VIP backup support.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- PAGE 4: ACTIVE CORE DECK -->
+        <section id="page-4" class="page-node flex-col items-center w-full max-w-3xl bg-white/95 backdrop-blur-md p-6 md:p-10 rounded-3xl border border-stone-200 shadow-xl overflow-y-auto max-h-[75vh]">
+            
+            <!-- Outcome A: SLEEPY (Mega 50 Levels Campaign Engine) -->
+            <div id="mood-sleepy" class="mood-content hidden w-full space-y-6">
+                <div class="text-center">
+                    <span class="text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1 rounded-full uppercase tracking-wider">Mega 50-Level Campaign Mode</span>
+                    <h3 class="text-2xl font-bold text-stone-900 serif-title mt-2">The Intameliigent Riddle Core</h3>
+                </div>
+
+                <div class="w-full bg-stone-100 rounded-full h-2.5">
+                    <div id="level-progress-bar" class="bg-amber-600 h-2.5 rounded-full transition-all duration-500" style="width: 2%"></div>
+                </div>
+                <div class="text-center text-[11px] font-bold tracking-widest text-stone-400 uppercase">
+                    Current Station: <span id="level-display-tag" class="text-amber-800">Level 1 / 50</span>
+                </div>
+
+                <div id="riddle-main-box" class="bg-stone-50 p-6 rounded-2xl border border-stone-200/60 relative">
+                    <p class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1" id="level-title-text">Level Clue:</p>
+                    <p id="riddle-text" class="text-base text-stone-800 font-medium italic">Loading level matrix...</p>
+                    <p id="riddle-meta" class="text-[11px] text-stone-400 mt-2 font-mono"></p>
+
+                    <div class="mt-6 space-y-3">
+                        <input type="text" id="answer-input" placeholder="Type your level answer here..." class="w-full bg-white border border-stone-300 rounded-xl px-4 py-3 text-sm font-semibold focus:outline-none focus:border-amber-700 transition">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-stone-500 font-medium">Attempts left: <span id="attempt-counter" class="font-bold text-amber-800">3</span></span>
+                            <button onclick="verifyLevelAnswer()" class="bg-stone-900 text-white font-bold px-4 py-2 rounded-xl hover:bg-stone-800 transition cursor-pointer">Submit Level Answer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="result-container" class="hidden p-4 rounded-xl text-center font-bold text-sm"></div>
+                
+                <!-- Ultimate Completion Board Popup Panel -->
+                <div id="game-success-panel" class="hidden p-6 bg-gradient-to-br from-amber-900 to-stone-900 text-white rounded-2xl shadow-xl text-center space-y-4 border border-amber-700">
+                    <h4 class="text-2xl font-bold text-amber-300 serif-title">🎉 Congratulations BUBU, you passed the game! 🏆</h4>
+                    <p class="text-xs text-stone-300 leading-relaxed max-w-md mx-auto">
+                        You proved once again how absolutely brilliant, sharp, and unmatched your mind is. No matter how complex the riddles or the situations of life get, you always find a way to conquer them with complete perfection. 
+                    </p>
+                    <p class="text-sm font-semibold text-amber-100 italic">"Keep crushing every level of life exactly like a boss. Dubu is always cheering for you right by your side! 🌟"</p>
+                </div>
+
+                <div class="text-center"><button onclick="openMood('reset')" class="text-xs text-stone-400 underline">← Back to Mood Selector</button></div>
+            </div>
+
+            <!-- Outcome B: EXCITED (YouTube Embedded Mix Deck) -->
+            <div id="mood-excited" class="mood-content hidden w-full text-center space-y-6">
+                <div>
+                    <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-wider">Bubu's YouTube Jukebox Grid</span>
+                    <h3 class="text-2xl font-bold text-stone-900 serif-title mt-2">Let's Celebrate You!</h3>
+                    <p class="text-xs text-stone-400 mt-1">✨ Click any song card to play it instantly on YouTube! ✨</p>
+                </div>
+
+                <div class="space-y-6 text-left">
+                    <!-- Category A -->
+                    <div class="bg-rose-50/60 p-4 rounded-2xl border border-rose-100/80">
+                        <h4 class="text-sm font-bold text-rose-950 uppercase tracking-wider mb-2">💕 Atif Aslam & Romance Core</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs" id="cat-1-list"></div>
+                    </div>
+
+                    <!-- Category B -->
+                    <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-100/80">
+                        <h4 class="text-sm font-bold text-amber-950 uppercase tracking-wider mb-2">🕺🏻 Hrithik Roshan Dance Anthems</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs" id="cat-2-list"></div>
+                    </div>
+
+                    <!-- Category C -->
+                    <div class="bg-indigo-50/60 p-4 rounded-2xl border border-indigo-100/80">
+                        <h4 class="text-sm font-bold text-indigo-950 uppercase tracking-wider mb-2">👦🏻 Rohit Saraf & Aesthetic Vibe</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs" id="cat-3-list"></div>
+                    </div>
+
+                    <!-- Category D -->
+                    <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-100/80">
+                        <h4 class="text-sm font-bold text-purple-950 uppercase tracking-wider mb-2">🔥 High-Energy Item Songs (Chanti Mix)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs" id="cat-4-list"></div>
+                    </div>
+                </div>
+
+                <div class="pt-2"><button onclick="openMood('reset')" class="text-xs text-stone-400 underline">← Back to Mood Selector</button></div>
+            </div>
+
+            <!-- Outcome C: SUPPORT -->
+            <div id="mood-support" class="mood-content hidden w-full text-center space-y-6">
+                <div class="w-14 h-14 bg-rose-100 rounded-full flex items-center justify-center text-xl mx-auto shadow-inner">🚨</div>
+                <div>
+                    <h3 class="text-2xl font-bold text-stone-900 serif-title">The DUDU Executive Support Line</h3>
+                    <p class="text-xs text-stone-500 mt-1">Operational 24/7/365 • Premium Immediate Hotline</p>
+                </div>
+
+                <div class="p-6 bg-stone-50 rounded-2xl border border-stone-200 space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-stone-100">
+                        <span class="text-xs font-bold text-stone-400 uppercase tracking-wider">Voice Hotwire</span>
+                        <a href="tel:+919685578955" class="text-sm font-bold text-amber-900 bg-amber-100 px-3 py-1.5 rounded-lg hover:bg-amber-200 transition">+91 9685578955</a>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-stone-100">
+                        <span class="text-xs font-bold text-stone-400 uppercase tracking-wider">Instagram Dispatch</span>
+                        <a href="https://instagram.com/ig__arnav_" target="_blank" class="text-sm font-semibold text-purple-700 bg-purple-50 px-3 py-1.5 rounded-lg hover:bg-purple-100 transition">@ig__arnav_</a>
+                    </div>
+                </div>
+                <button onclick="openMood('reset')" class="text-xs text-stone-400 underline">← Return to Mood Board</button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer Controls -->
+    <footer class="w-full max-w-4xl mx-auto flex justify-between items-center border-t border-stone-200 pt-4 mt-4 z-10">
+        <button id="prev-btn" onclick="navigatePage(-1)" class="px-4 py-2 bg-stone-200 text-stone-700 font-semibold rounded-xl text-xs tracking-wider uppercase disabled:opacity-30 cursor-pointer transition">Previous</button>
+        <button id="next-btn" onclick="navigatePage(1)" class="px-4 py-2 bg-stone-900 text-stone-50 font-semibold rounded-xl text-xs tracking-wider uppercase disabled:opacity-30 cursor-pointer transition">Next</button>
+    </footer>
+
+    <!-- INTERACTIVE ENGINE LOGIC ENGINE -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 4;
+        let currentLevel = 1;
+        const totalLevels = 50;
+        let currentRiddleAnswer = '';
+        let userAttempts = 3;
+
+        // Song Matrix with Exact Dynamic YouTube Redirects
+        const songsCat1 = [
+            { name: "1. Pehli Nazar Mein", q: "Pehli Nazar Mein Atif Aslam" },
+            { name: "2. Tu Jaane Na", q: "Tu Jaane Na Ajab Prem Ki Ghazab Kahani" },
+            { name: "3. Tera Hone Laga Hoon", q: "Tera Hone Laga Hoon Atif Aslam" },
+            { name: "4. Jeena Jeena", q: "Jeena Jeena Badlapur Atif Aslam" },
+            { name: "5. Dil Diyan Gallan", q: "Dil Diyan Gallan Tiger Zinda Hai" },
+            { name: "6. Main Rang Sharbaton Ka", q: "Main Rang Sharbaton Ka Atif Aslam" },
+            { name: "7. Kuch Is Tarah", q: "Kuch Is Tarah Atif Aslam" },
+            { name: "8. Piya O Re Piya", q: "Piya O Re Piya Atif Aslam" },
+            { name: "9. Rangaria", q: "Rangaria Atif Aslam" },
+            { name: "10. Doorie", q: "Doorie Atif Aslam" },
+            { name: "11. Baarishein", q: "Baarishein Atif Aslam" },
+            { name: "12. Be Intehaan", q: "Be Intehaan Race 2" }
+        ];
+
+        const songsCat2 = [
+            { name: "13. Ghungroo (War)", q: "Ghungroo Song War Hrithik Roshan" },
+            { name: "14. Bang Bang Title Track", q: "Bang Bang Title Track Hrithik Roshan" },
+            { name: "15. Tu Meri", q: "Tu Meri Bang Bang" },
+            { name: "16. Dhoom Again", q: "Dhoom Again Dhoom 2 Hrithik" },
+            { name: "17. Dil Na Diya", q: "Dil Na Diya Krrish" },
+            { name: "18. It's Magic", q: "Its Magic Koi Mil Gaya" },
+            { name: "19. Ek Pal Ka Jeena", q: "Ek Pal Ka Jeena Hrithik Roshan" },
+            { name: "20. Senorita (ZNMD)", q: "Senorita Zindagi Na Milegi Dobara" },
+            { name: "21. You Are My Soniya", q: "You Are My Soniya K3G" },
+            { name: "22. Bumbro", q: "Bumbro Mission Kashmir" }
+        ];
+
+        const songsCat3 = [
+            { name: "23. Kahan Sukoon", q: "Kahan Sukoon Mismatched Rohit Saraf" },
+            { name: "24. In Dino", q: "In Dino Life In A Metro" },
+            { name: "25. Jaane Kyun", q: "Jaane Kyun Dostana" },
+            { name: "26. Kho Gaye Hum Kahan", q: "Kho Gaye Hum Kahan Song" },
+            { name: "27. Sham (Aisha)", q: "Sham Aisha Movie Song" },
+            { name: "28. Dear Zindagi Title", q: "Love You Zindagi Title Track" },
+            { name: "29. Ilahi (YJHD)", q: "Ilahi Yeh Jawaani Hai Deewani" },
+            { name: "30. Safarnama", q: "Safarnama Tamasha" },
+            { name: "31. O Maahi", q: "O Maahi Dunki Shah Rukh Khan" },
+            { name: "32. Chaand Baaliyan", q: "Chaand Baaliyan Aditya A" },
+            { name: "33. Kasoor", q: "Kasoor Prateek Kuhad" }
+        ];
+
+        const songsCat4 = [
+            { name: "34. Chikni Chameli", q: "Chikni Chameli Agneepath" },
+            { name: "35. Sheila Ki Jawani", q: "Sheila Ki Jawani Katrina Kaif" },
+            { name: "36. Munni Badnam Hui", q: "Munni Badnam Hui Dabangg" },
+            { name: "37. Kajra Re", q: "Kajra Re Bunty Aur Babli" },
+            { name: "38. Fevicol Se", q: "Fevicol Se Dabangg 2" },
+            { name: "39. Kamli", q: "Kamli Dhoom 3" },
+            { name: "40. Pink Lips", q: "Pink Lips Hate Story 2" },
+            { name: "41. Baby Doll", q: "Baby Doll Ragini MMS 2" },
+            { name: "42. Dilbar", q: "Dilbar Neha Kakkar" },
+            { name: "43. O Saki Saki", q: "O Saki Saki Batla House" },
+            { name: "44. Oo Antava", q: "Oo Antava Hindi Version" },
+            { name: "45. Jemma Jemma", q: "Jemma Jemma Hit Song" },
+            { name: "46. Shona Shona", q: "Shona Shona Sidharth Shukla" },
+            { name: "47. Character Dheela", q: "Character Dheela Ready" },
+            { name: "48. Hookah Bar", q: "Hookah Bar Khiladi 786" },
+            { name: "49. Gulaabo", q: "Gulaabo Shaandaar" },
+            { name: "50. Kala Chashma", q: "Kala Chashma Baar Baar Dekho" }
+        ];
+
+        function buildSongLists() {
+            const makeLink = (s) => `
+                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.q)}" target="_blank" class="p-2.5 bg-white rounded-xl shadow-xs border border-stone-100 flex items-center justify-between hover:bg-stone-50 font-semibold text-stone-700 transition group">
+                    <span>🎬 ${s.name}</span>
+                    <span class="text-[10px] uppercase font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-md group-hover:bg-red-600 group-hover:text-white transition">Play</span>
+                </a>`;
+            
+            document.getElementById('cat-1-list').innerHTML = songsCat1.map(makeLink).join('');
+            document.getElementById('cat-2-list').innerHTML = songsCat2.map(makeLink).join('');
+            document.getElementById('cat-3-list').innerHTML = songsCat3.map(makeLink).join('');
+            document.getElementById('cat-4-list').innerHTML = songsCat4.map(makeLink).join('');
+        }
+
+        const levelData = {
+            1: { q: "Golden deep-fried round shell empty inside until filled with potato and dangerously spicy tangy mint water.", a: "pani puri", meta: "L1: Street Food Core" },
+            2: { q: "Famous for massive Bollywood film studios, local trains, Marine Drive, and yummy iconic Vada Pav.", a: "mumbai", meta: "L2: City Mapping" },
+            3: { q: "Identify the Movie: [EXTRA THUMB], [DANCING STAR NEW ZEALAND], [DOUBLE ROLE DEBUT].", a: "kaho naa pyaar hai", meta: "L3: Movie Vault A" },
+            4: { q: "Identify the Movie: [ROHIT SARAF], [CODING APP CAMPUS], [DIMPLE & RISHI].", a: "mismatched", meta: "L4: Movie Vault B" },
+            5: { q: "Identify the Song: [atif aslam romance] and [race movie jaadoo kar diya hook].", a: "pehli nazar mein", meta: "L5: Audio Waves A" },
+            6: { q: "Identify the Song: [hrithik roshan beach sequence] and [vaani kapoor dance floor toot gaye].", a: "ghungroo", meta: "L6: Audio Waves B" },
+            7: { q: "I have keys but open no locks, space but no room, you can enter but can't go outside.", a: "keyboard", meta: "L7: Logical Realm" },
+            8: { q: "Identify the movie: [ENGINEERING COLLEGE], [RANCHO], [VIRUS DIRECTOR], [ALL IS WELL CHANT].", a: "3 idiots", meta: "L8: Classic Cinema Matrix" },
+            9: { q: "What comes down but never goes back up again in nature?", a: "rain", meta: "L9: Nature Matrix" },
+            10: { q: "Identify the movie: [SPAIN ROAD TRIP], [THREE FRIENDS BACHELOR], [TOMATO FESTIVAL RUN].", a: "zindagi na milegi dobara", meta: "L10: Friendship Arena" },
+            11: { q: "What has a face and two hands but no arms or legs?", a: "clock", meta: "L11: Mind Bender" },
+            12: { q: "What has to be broken before you can use it in cooking?", a: "egg", meta: "L12: Kitchen Trivia" },
+            13: { q: "I'm tall when I'm young, and I'm short when I'm old. What am I?", a: "candle", meta: "L13: Bright Logic" },
+            14: { q: "What month of the year has 28 days?", a: "all", meta: "L14: Trick Master" },
+            15: { q: "What is full of holes but still holds water perfectly?", a: "sponge", meta: "L15: Fluid Mechanics" },
+            16: { q: "Identify the movie: [DEEPIKA RANBEER TRAVELLING], [MANALI TREK], [BUNNY], [CHASHMISH ADITI].", a: "yeh jawaani hai deewani", meta: "L16: Bollywood Blockbuster" },
+            17: { q: "What question can you never answer yes to truthfully?", a: "are you asleep", meta: "L17: Clever Core" },
+            18: { q: "What is always in front of you but can’t be seen?", a: "future", meta: "L18: Abstract Realm" },
+            19: { q: "There’s only one word in the dictionary that’s spelled wrong. What is it?", a: "wrong", meta: "L19: Grammar Twist" },
+            20: { q: "Identify the item song: [KATRINA KAIF], [CHIKNI], [HRITHIK AGNEEPATH].", a: "chikni chameli", meta: "L20: Dance Mix" },
+            21: { q: "What can you break, even if you never pick it up or touch it?", a: "promise", meta: "L21: Emotional Matrix" },
+            22: { q: "What goes up but never comes down as time moves?", a: "age", meta: "L22: Human Logic" },
+            23: { q: "A man who was outside in the rain without an umbrella or hat didn’t get a single hair on his head wet. Why?", a: "he was bald", meta: "L23: Quirky Node" },
+            24: { q: "What shaves 20 times a day but still has a beard?", a: "barber", meta: "L24: Occupation Matrix" },
+            25: { q: "I have lakes with no water, mountains with no stone, and cities with no buildings.", a: "map", meta: "L25: Geography Core" },
+            26: { q: "Identify the movie: [SHAH RUKH KHAN], [HOCKEY COACH], [KABIR KHAN], [70 MINUTES CHANT].", a: "chak de india", meta: "L26: Sports Cinematic" },
+            27: { q: "What can travel all around the world while remaining stuck in one single corner?", a: "stamp", meta: "L27: Postal Tech" },
+            28: { q: "What has a thumb and four fingers, but is not a hand or alive?", a: "glove", meta: "L28: Material Logic" },
+            29: { q: "What has a head and a tail but no body shell?", a: "coin", meta: "L29: Finance Matrix" },
+            30: { q: "Where does today come before yesterday?", a: "dictionary", meta: "L30: Verbal Quest" },
+            31: { q: "What is orange in color, grows in ground, and rabbits love to chew?", a: "carrot", meta: "L31: Nature Grid" },
+            32: { q: "Identify the song: [KAPOOR SONS], [BADSHAH RAP], [LADKI BEAUTIFUL KAR GAYI CHULL].", a: "chull", meta: "L32: Jukebox Track" },
+            33: { q: "What goes up and down but remains in the exact same spot?", a: "stairs", meta: "L33: Architecture Base" },
+            34: { q: "If you let me live I grow; if you give me a drink of water I die. What am I?", a: "fire", meta: "L34: Elemental Core" },
+            35: { q: "What can you catch but never throw back?", a: "cold", meta: "L35: Bio Logic" },
+            36: { q: "Identify the movie: [ALIA BHATT], [HIGHWAY TRAVEL], [HOODIE COMFORT], [AR RAHMAN MUSIC].", a: "highway", meta: "L36: Travel Cinematic" },
+            37: { q: "What has a neck but no head at all?", a: "bottle", meta: "L37: Container Hub" },
+            38: { q: "What gets wetter the more it dries things?", a: "towel", meta: "L38: Household Physics" },
+            39: { q: "What belongs to you but other people use it way more than you do?", a: "your name", meta: "L39: Identity Unit" },
+            40: { q: "Identify the song: [RANVEER SINGH DEEPIKA], [RAM LEELA], [DHOL BAJE HOOK LINE].", a: "nagada sang dhol", meta: "L40: Traditional Beat" },
+            41: { q: "The more of them you take, the more you leave behind. What are they?", a: "footsteps", meta: "L41: Kinetic Motion" },
+            42: { q: "I have no bones and no legs, but if you keep me warm, I will soon walk away.", a: "egg", meta: "L42: Farm Mystery" },
+            43: { q: "What building has the most stories and books in any city?", a: "library", meta: "L43: Wordplay Node" },
+            44: { q: "What runs around the whole yard without moving an inch?", a: "fence", meta: "L44: Boundary Vector" },
+            45: { q: "What can you hold in your right hand but never in your left hand?", a: "left elbow", meta: "L45: Anatomical Puzzle" },
+            46: { q: "Identify the movie: [SHAH RUKH KHAN], [AMNESIA MEMORY LOSS], [GIRL NAMED ANJALI], [COOL LOCKS].", a: "kuch kuch hota hai", meta: "L46: Classic Romance" },
+            47: { q: "What is clean when it is black, but dirty when it turns white?", a: "blackboard", meta: "L47: School Retro" },
+            48: { q: "What loops around the house but never enters inside?", a: "path", meta: "L48: Landscape Logic" },
+            49: { q: "What has many teeth but can never bite anyone?", a: "comb", meta: "L49: Utility Array" },
+            50: { q: "Identify the ultimate movie: [AMITABH BACHCHAN], [DEEPIKA PADUKONE], [MOTION MOTION TOILET SEAT CAR TRIP].", a: "piku", meta: "L50: Ultimate Grand Finale Arena" }
+        };
+
+        function triggerConfettiBurst() {
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+        }
+
+        function loadCurrentLevelRiddle() {
+            userAttempts = 3;
+            document.getElementById('attempt-counter').innerText = userAttempts;
+            document.getElementById('answer-input').value = '';
+            document.getElementById('result-container').className = "hidden p-4 rounded-xl text-center font-bold text-sm";
+            
+            const pct = (currentLevel / totalLevels) * 100;
+            document.getElementById('level-progress-bar').style.width = `${pct}%`;
+            document.getElementById('level-display-tag').innerText = `Level ${currentLevel} / ${totalLevels}`;
+            
+            const data = levelData[currentLevel];
+            document.getElementById('level-title-text').innerText = `Level ${currentLevel} Clue Matrix:`;
+            document.getElementById('riddle-text').innerText = data.q;
+            document.getElementById('riddle-meta').innerText = data.meta;
+            currentRiddleAnswer = data.a;
+        }
+
+        function verifyLevelAnswer() {
+            const userAns = document.getElementById('answer-input').value.trim().toLowerCase();
+            const resBox = document.getElementById('result-container');
+            if(!userAns) return;
+
+            if (userAns === currentRiddleAnswer || currentRiddleAnswer.includes(userAns) && userAns.length > 2) {
+                triggerConfettiBurst();
+                resBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-emerald-50 text-emerald-800 border border-emerald-200";
+                if (currentLevel < totalLevels) {
+                    resBox.innerHTML = `🎉 Level ${currentLevel} Cleared! <br><button onclick="currentLevel++; loadCurrentLevelRiddle();" class="mt-2 text-xs bg-emerald-600 text-white px-3 py-1 rounded-lg uppercase tracking-wider cursor-pointer">Advance to Level ${currentLevel + 1} →</button>`;
+                } else {
+                    document.getElementById('riddle-main-box').classList.add('hidden');
+                    resBox.classList.add('hidden');
+                    document.getElementById('game-success-panel').classList.remove('hidden');
+                    setInterval(triggerConfettiBurst, 2000);
+                }
+                resBox.classList.remove('hidden');
+            } else {
+                userAttempts--;
+                document.getElementById('attempt-counter').innerText = userAttempts;
+                if (userAttempts <= 0) {
+                    resBox.className = "p-4 rounded-xl text-center font-bold text-sm bg-rose-50 text-rose-900 border border-rose-200";
+                    resBox.innerHTML = `❌ Wrong! <br><button onclick="alert('Correct Answer: ${currentRiddleAnswer.toUpperCase()}')" class="text-xs underline mt-2 text-rose-700 block mx-auto font-semibold cursor-pointer">(Reveal Answer)</button>`;
+                    resBox.classList.remove('hidden');
+                } else {
+                    resBox.className = "p-2 rounded-xl text-center text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200";
+                    resBox.innerText = "Wrong alignment! Try again.";
+                    resBox.classList.remove('hidden');
+                }
+            }
+        }
+
+        function updatePageDisplay() {
+            for (let i = 1; i <= totalPages; i++) document.getElementById(`page-${i}`).classList.remove('active');
+            document.getElementById(`page-${currentPage}`).classList.add('active');
+            document.getElementById('page-indicator').innerText = `Page ${currentPage} of ${totalPages}`;
+            document.getElementById('prev-btn').disabled = (currentPage === 1);
+            document.getElementById('next-btn').disabled = (currentPage === totalPages);
+        }
+
+        function navigatePage(direction) {
+            currentPage += direction;
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            updatePageDisplay();
+        }
+
+        function openMood(moodKey) {
+            document.getElementById('mood-sleepy').classList.add('hidden');
+            document.getElementById('mood-excited').classList.add('hidden');
+            document.getElementById('mood-support').classList.add('hidden');
+            if(moodKey === 'reset') { currentPage = 3; updatePageDisplay(); return; }
+            document.getElementById(`mood-${moodKey}`).classList.remove('hidden');
+            currentPage = 4; updatePageDisplay();
+            if(moodKey === 'sleepy') {
+                currentLevel = 1;
+                document.getElementById('riddle-main-box').classList.remove('hidden');
+                document.getElementById('game-success-panel').classList.add('hidden');
+                loadCurrentLevelRiddle();
+            }
+        }
+        buildSongLists();
+    </script>
+</body>
+</html>
